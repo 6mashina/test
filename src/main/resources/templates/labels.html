@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Labels</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<form th:action="@{/logout}" method="post">
+    <button type="submit" class="btn">Logout</button>
+</form>
+<div id="table">
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Number</th>
+            <th>Text</th>
+            <th>Date</th>
+            <th>Image</th>
+        </tr>
+        <tr th:each="label : ${labels}">
+            <td th:text="${label.id}"></td>
+            <td th:text="${label.number}"></td>
+            <td th:text="${label.text}"></td>
+            <td th:text="${#temporals.format(label.date, 'dd.MM.yyyy')}"></td>
+            <td>
+                <img th:if="${label.image != null}" th:src="${label.image}" width="100">
+                <span th:unless="${label.image != null}">No image</span>
+            </td>
+
+        </tr>
+    </table>
+</div>
+
+<div class="panel">
+    <button id="BtnSave" class="btn">Добавить запись</button>
+    <div id="mdSave" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <form class="md-form" id="recordForm" th:action="@{/labels/save}" th:object="${label}" method="post"
+                  enctype="multipart/form-data">
+                <input type="hidden" id="recordId" name="id">
+                <label for="number">Число:</label>
+                <input class="md-form-input" type="number" id="number" name="number" th:field="*{number}" required>
+                <label for="text">Текст:</label>
+                <input class="md-form-input" type="text" id="text" name="text" th:field="*{text}" required>
+                <label for="date">Дата:</label>
+                <input class="md-form-input" type="date" id="date" name="date" th:field="*{date}" required>
+                <label for="image">Изображение:</label>
+                <input class="md-form-input" type="file" id="image" name="imageFile" accept="image/*">
+                <button type="submit" class="btn">Сохранить</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="panel">
+    <form id="deleteForm" th:action="@{/labels/delete}" method="post">
+        <input type="hidden" id="labelId" name="labelId">
+        <button class="btn" id="BtnDelete" type="submit">Удалить запись</button>
+        <div th:if="${logError}"
+             class="error-message">
+        </div>
+    </form>
+</div>
+
+<div class="panel">
+    <button id="BtnUpd" class="btn">Редактировать запись</button>
+    <div id="mdUpd" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <form class="md-form" id="updateForm" th:action="@{/labels/update}" th:object="${label}" method="post"
+                  enctype="multipart/form-data">
+                <input type="hidden" id="updId" name="updId">
+                <label for="number">Число:</label>
+                <input class="md-form-input" type="number" th:field="*{number}" required>
+                <label for="text">Текст:</label>
+                <input class="md-form-input" type="text" th:field="*{text}" required>
+                <label for="date">Дата:</label>
+                <input class="md-form-input" type="date" th:field="*{date}" required>
+                <label for="image">Изображение:</label>
+                <input class="md-form-input" type="file" name="imageFile" accept="image/*">
+                <button type="submit" class="btn">Изменить</button>
+            </form>
+        </div>
+    </div>
+</div>
+<script src="js/main.js"></script>
+</body>
+
+</html>
